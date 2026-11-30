@@ -1,6 +1,6 @@
 services:
   slingshot:
-    image: registry.cove.town/cove.town/slingfork:83e152f
+    image: registry.cove.town/cove.town/slingfork:011e058
     pull_policy: always
     restart: always
     command:
