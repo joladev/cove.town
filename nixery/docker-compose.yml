@@ -4,7 +4,7 @@ services:
     restart: always
     environment:
       - PORT=8080
-      - NIXERY_CHANNEL=0bb2eedc20e4739f29e8045034f2828ad7054f8f
+      - NIXERY_CHANNEL=c555305170f8bdcc9d420912c04cdf3d6d61d08c
       - NIX_TIMEOUT=60
       - WEB_DIR=/dev/null
       - NIXERY_STORAGE_BACKEND=s3
