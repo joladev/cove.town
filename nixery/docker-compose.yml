@@ -1,6 +1,6 @@
 services:
   nixery:
-    build: .
+    image: registry.cove.town/cove.town/nixery:8f2196e
     restart: always
     environment:
       - PORT=8080
