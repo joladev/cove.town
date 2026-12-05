@@ -1,6 +1,6 @@
 services:
   knot:
-    image: atcr.io/cove.town/knot:v1.20.0
+    image: registry.cove.town/cove.town/knot:v1.20.1
     pull_policy: always
     restart: always
     mem_limit: 1g
