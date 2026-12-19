@@ -2,10 +2,11 @@ metadata_dir = "/var/lib/garage/meta"
 data_dir = "/var/lib/garage/data"
 db_engine = "sqlite"
 
-replication_factor = 1
+replication_factor = 2
 
 rpc_bind_addr = "[::]:3901"
-rpc_public_addr = "127.0.0.1:3901"
+rpc_public_addr = "garage:3901"
+bootstrap_peers = ["150f24596672a51f3a41eebec7ad144747d237fc557e0ea034bd9385c2418568@garage-replica:3901"]
 
 [s3_api]
 s3_region = "garage"

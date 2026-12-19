@@ -6,6 +6,7 @@ replication_factor = 2
 
 rpc_bind_addr = "[::]:3901"
 rpc_public_addr = "garage-replica:3901"
+bootstrap_peers = ["850ae1afdc73cf888be92fe522cbe8e7f67953285a979261e3b7bd838de3612b@garage:3901"]
 
 [s3_api]
 s3_region = "garage"
