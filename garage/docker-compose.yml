@@ -28,9 +28,33 @@ services:
       - tsdproxy.name=garage
       - tsdproxy.port.1=443/https:3903/http
 
+  garage-replica:
+    image: dxflrs/garage:v2.6.0
+    restart: always
+    healthcheck:
+      test: ["CMD", "/garage", "-c", "/etc/garage.toml", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    environment:
+      - GARAGE_RPC_SECRET=${GARAGE_RPC_SECRET}
+    volumes:
+      - ./garage-replica.toml:/etc/garage.toml:ro
+      - garage_replica_meta:/var/lib/garage/meta
+      - garage_replica_data:/var/lib/garage/data
+    networks:
+      - dokploy-network
+    labels:
+      - observability.enable=true
+      - observability.service=garage_replica
+      - observability.metrics.port=3903
+      - observability.metrics.path=/metrics
+
 volumes:
   garage_meta:
   garage_data:
+  garage_replica_meta:
+  garage_replica_data:
 
 networks:
   dokploy-network:
