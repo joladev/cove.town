@@ -1,6 +1,6 @@
 services:
   spindle:
-    image: registry.cove.town/cove.town/spindle:v1.20.1
+    image: registry.cove.town/cove.town/spindle:f6d3152f1836c262bdeaa88cd818dccbd5a56d1f
     pull_policy: always
     restart: always
     stop_grace_period: 10m
