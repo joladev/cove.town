@@ -5,6 +5,7 @@ metadata_auto_snapshot_interval = "6h"
 metadata_fsync = true
 data_fsync = true
 block_max_concurrent_writes_per_request = 10
+block_size = "10M"
 
 replication_factor = 2
 
