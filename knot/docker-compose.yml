@@ -1,6 +1,6 @@
 services:
   knot:
-    image: registry.cove.town/cove.town/knot:f6d3152f1836c262bdeaa88cd818dccbd5a56d1f
+    image: registry.cove.town/cove.town/knot:fb1f4a02d6d37562c63f8d889f30eb2b3fb8312a
     pull_policy: always
     restart: always
     mem_limit: 1g
