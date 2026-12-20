@@ -8,7 +8,7 @@ when:
 engine: nixery
 
 environment:
-  VERSION: 090c0b8ef578560cabf72220a3489d071551c5b8
+  VERSION: 686a838d1aef29c69dc309e55eba4369a843c288
   KANIKO_IMAGE: ghcr.io/osscontainertools/kaniko:v1.28.3@sha256:779f463aaa3219151ceff518249aa043a60bcb09a17fab58b915f63c678ecde6
 
 dependencies:
@@ -27,7 +27,7 @@ steps:
       crane export --platform linux/arm64 "$KANIKO_IMAGE" - | tar -xf - -C /tmp kaniko/executor
       export DOCKER_CONFIG=/tmp/docker-config
       mkdir -p "$DOCKER_CONFIG"
-      echo "$CI_BOT_PASSWORD" | /tmp/kaniko/executor login atcr.io -u cove.town --password-stdin
+      echo "$COVE_TOWN_PASSWORD" | /tmp/kaniko/executor login registry.cove.town -u cove.town --password-stdin
       git clone https://tangled.org/tangled.org/core.git /tmp/src
       git -C /tmp/src checkout "$VERSION"
       /tmp/kaniko/executor \
@@ -38,8 +38,8 @@ steps:
         --ignore-path /tmp/docker-config \
         --ignore-path /tangled \
         --ignore-path /nix \
-        --destination "atcr.io/cove.town/spindle:$VERSION" \
-        --destination "atcr.io/cove.town/spindle:latest"
+        --destination "registry.cove.town/cove.town/spindle:$VERSION" \
+        --destination "registry.cove.town/cove.town/spindle:latest"
 
   - name: trigger redeploy
     environment:
