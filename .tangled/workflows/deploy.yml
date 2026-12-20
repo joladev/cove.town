@@ -23,14 +23,14 @@ steps:
       crane export --platform linux/arm64 "$KANIKO_IMAGE" - | tar -xf - -C /tmp kaniko/executor
       export DOCKER_CONFIG=/tmp/docker-config
       mkdir -p "$DOCKER_CONFIG"
-      echo "$CI_BOT_PASSWORD" | /tmp/kaniko/executor login atcr.io -u cove.town --password-stdin
+      echo "$COVE_TOWN_PASSWORD" | /tmp/kaniko/executor login registry.cove.town -u cove.town --password-stdin
       /tmp/kaniko/executor \
         --context ./castaway \
         --dockerfile ./castaway/Dockerfile \
         --ignore-path "$(pwd)/castaway" \
         --ignore-path /tmp/docker-config \
-        --destination "atcr.io/cove.town/castaway:$TANGLED_SHA" \
-        --destination "atcr.io/cove.town/castaway:latest"
+        --destination "registry.cove.town/cove.town/castaway:$TANGLED_SHA" \
+        --destination "registry.cove.town/cove.town/castaway:latest"
 
   - name: trigger redeploy
     command: |
