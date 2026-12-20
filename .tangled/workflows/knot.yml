@@ -7,7 +7,7 @@ when:
 engine: nixery
 
 environment:
-  VERSION: v1.20.0
+  VERSION: f6d3152f1836c262bdeaa88cd818dccbd5a56d1f
   KANIKO_IMAGE: ghcr.io/osscontainertools/kaniko:v1.28.3@sha256:779f463aaa3219151ceff518249aa043a60bcb09a17fab58b915f63c678ecde6
 
 dependencies:
@@ -28,13 +28,9 @@ steps:
       crane export --platform linux/arm64 "$KANIKO_IMAGE" - | tar -xf - -C /tmp kaniko/executor
       export DOCKER_CONFIG=/tmp/docker-config
       mkdir -p "$DOCKER_CONFIG"
-      echo "$CI_BOT_PASSWORD" | /tmp/kaniko/executor login atcr.io -u cove.town --password-stdin
+      echo "$COVE_TOWN_PASSWORD" | /tmp/kaniko/executor login registry.cove.town -u cove.town --password-stdin
       git clone https://tangled.org/tangled.org/core.git /tmp/src
       git -C /tmp/src checkout "$VERSION"
-      # The Containerfile is pinned to an amd64 image
-      sed -i 's|gcr.io/distroless/cc-debian13:latest@sha256:[a-f0-9]*|gcr.io/distroless/cc-debian13:latest|' /tmp/src/knot2/Containerfile
-      # fail loudly if the sed no longer matches (upstream restructured)
-      ! grep -E '^FROM .*@sha256:' /tmp/src/knot2/Containerfile
       /tmp/kaniko/executor \
         --context /tmp/src \
         --dockerfile /tmp/src/knot2/Containerfile \
@@ -42,8 +38,8 @@ steps:
         --ignore-path /tmp/docker-config \
         --ignore-path /tangled \
         --ignore-path /nix \
-        --destination "atcr.io/cove.town/knot:$VERSION" \
-        --destination "atcr.io/cove.town/knot:latest"
+        --destination "registry.cove.town/cove.town/knot:$VERSION" \
+        --destination "registry.cove.town/cove.town/knot:latest"
 
   - name: trigger redeploy
     environment:
