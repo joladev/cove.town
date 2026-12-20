@@ -7,7 +7,7 @@ when:
 engine: nixery
 
 environment:
-  VERSION: f6d3152f1836c262bdeaa88cd818dccbd5a56d1f
+  VERSION: fb1f4a02d6d37562c63f8d889f30eb2b3fb8312a
   KANIKO_IMAGE: ghcr.io/osscontainertools/kaniko:v1.28.3@sha256:779f463aaa3219151ceff518249aa043a60bcb09a17fab58b915f63c678ecde6
 
 dependencies:
